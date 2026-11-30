@@ -33,15 +33,16 @@
     <h3 class="margin-bottom">
       <%= t("budgets.results.heading_selection_title") %>
     </h3>
-    <ul id="headings" class="menu vertical no-margin-top no-padding-top">
-      <% @headings.each do |heading| %>
-        <li>
-          <%= link_to heading.name,
-                      budget_results_path(@budget, heading_id: heading.to_param),
-                      class: heading.to_param == @heading.to_param ? "is-active" : "" %>
-        </li>
-      <% end %>
-    </ul>
+    <%= select_tag "heading_id",
+                   options_for_select(
+                     @headings.map do |heading|
+                       [heading.name, budget_results_path(@budget, heading_id: heading.to_param)]
+                     end,
+                     budget_results_path(@budget, heading_id: @heading.to_param)
+                   ),
+                   id: "headings",
+                   class: "js-location-changer",
+                   "aria-label": t("budgets.results.heading_selection_title") %>
   </div>
   <div class="small-12 medium-9 large-10 column">
     <%= link_to t("budgets.results.show_all_link"), "#",
