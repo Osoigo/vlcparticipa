@@ -56,7 +56,7 @@ describe "Results" do
     visit budget_path(budget)
     click_link "See results"
 
-    expect(page).to have_css "a.is-active", text: heading.name
+    expect(page).to have_select "headings", selected: heading.name
 
     within("#budget-investments-compatible") do
       expect(page).to have_content "First selected"
@@ -116,11 +116,21 @@ describe "Results" do
   scenario "Loads budget and heading by slug" do
     visit budget_results_path(budget.slug, heading_id: heading.slug)
 
-    expect(page).to have_css "a.is-active", text: heading.name
+    expect(page).to have_select "headings", selected: heading.name
 
     within("#budget-investments-compatible") do
       expect(page).to have_content "First selected"
     end
+  end
+
+  scenario "Selecting a heading navigates to its results" do
+    other_heading = create(:budget_heading, group: group)
+
+    visit budget_results_path(budget)
+    select other_heading.name, from: "headings"
+
+    expect(page).to have_current_path budget_results_path(budget, heading_id: other_heading)
+    expect(page).to have_select "headings", selected: other_heading.name
   end
 
   scenario "Load first budget heading if not specified" do
