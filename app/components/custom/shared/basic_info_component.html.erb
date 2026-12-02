@@ -1,0 +1,5 @@
+<p class="basic-info">
+  <%= date %>
+  <%= render Shared::CommentsCountComponent.new(record.comments_count, url: comments_path) %>
+  <%= content %>
+</p>
